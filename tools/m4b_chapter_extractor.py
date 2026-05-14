@@ -14,13 +14,12 @@ Usage:
 """
 
 import argparse
-import os
 import sys
 import subprocess
 import json
 import re
 from pathlib import Path
-from typing import List, Dict, Optional
+from typing import List, Dict
 
 
 class M4BChapterExtractor:
@@ -33,7 +32,7 @@ class M4BChapterExtractor:
         if not self.input_file.exists():
             raise FileNotFoundError(f"Input file not found: {input_file}")
         
-        if not self.input_file.suffix.lower() in ['.m4b', '.m4a']:
+        if self.input_file.suffix.lower() not in ['.m4b', '.m4a']:
             raise ValueError("Input file must be an M4B or M4A file")
         
         # Create output directory
